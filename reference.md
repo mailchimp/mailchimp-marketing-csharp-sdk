@@ -321,6 +321,938 @@ await client.ActivityFeed.ListChimpChatterAsync(new ListChimpChatterActivityFeed
 </dl>
 </details>
 
+## Audiences
+<details><summary><code>client.Audiences.<a href="/src/Mailchimp.Marketing/Audiences/AudiencesClient.cs">GetAudienceContactListAsync</a>(GetAudienceContactListRequest { ... }) -> WithRawResponseTask&lt;GetAudienceContactListResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a list of omni-channel contacts for a given audience.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Audiences.GetAudienceContactListAsync(
+    new GetAudienceContactListRequest { AudienceId = "audience_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `GetAudienceContactListRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Audiences.<a href="/src/Mailchimp.Marketing/Audiences/AudiencesClient.cs">CreateAudienceContactAsync</a>(CreateAudienceContactRequest { ... }) -> WithRawResponseTask&lt;AudiencesContact&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new omni-channel contact for an audience.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Audiences.CreateAudienceContactAsync(
+    new CreateAudienceContactRequest { AudienceId = "audience_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CreateAudienceContactRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Audiences.<a href="/src/Mailchimp.Marketing/Audiences/AudiencesClient.cs">GetAudienceContactAsync</a>(GetAudienceContactRequest { ... }) -> WithRawResponseTask&lt;AudiencesContact&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a specific omni-channel contact in an audience.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Audiences.GetAudienceContactAsync(
+    new GetAudienceContactRequest { AudienceId = "audience_id", ContactId = "contact_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `GetAudienceContactRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Audiences.<a href="/src/Mailchimp.Marketing/Audiences/AudiencesClient.cs">DeleteAudienceContactAsync</a>(DeleteAudienceContactRequest { ... }) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a contact from the specified audience. This action is permanent and cannot be undone. Before calling this endpoint, you are responsible for exporting any contact or audience data you may need to retain. A successful request returns 204 No Content with an empty body. This endpoint removes the contact from the audience but is not designed to address data subject erasure requests, and the contact can be added or imported again later. If you need to permanently delete a contact's personal data and prevent the contact from being re-imported, use Delete list member (POST /3.0/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Audiences.DeleteAudienceContactAsync(
+    new DeleteAudienceContactRequest { AudienceId = "audience_id", ContactId = "contact_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `DeleteAudienceContactRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Audiences.<a href="/src/Mailchimp.Marketing/Audiences/AudiencesClient.cs">PatchAudienceContactAsync</a>(PatchAudienceContactRequest { ... }) -> WithRawResponseTask&lt;AudiencesContact&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update an existing omni-channel contact.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Audiences.PatchAudienceContactAsync(
+    new PatchAudienceContactRequest { AudienceId = "audience_id", ContactId = "contact_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `PatchAudienceContactRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Audiences.<a href="/src/Mailchimp.Marketing/Audiences/AudiencesClient.cs">PostAudiencesContactsActionsArchiveAsync</a>(PostAudiencesContactsActionsArchiveRequest { ... }) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Archives a Contact.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Audiences.PostAudiencesContactsActionsArchiveAsync(
+    new PostAudiencesContactsActionsArchiveRequest
+    {
+        AudienceId = "audience_id",
+        ContactId = "contact_id",
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `PostAudiencesContactsActionsArchiveRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Audiences.<a href="/src/Mailchimp.Marketing/Audiences/AudiencesClient.cs">PostAudiencesContactsActionsForgetAsync</a>(PostAudiencesContactsActionsForgetRequest { ... }) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Forgets a Contact.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Audiences.PostAudiencesContactsActionsForgetAsync(
+    new PostAudiencesContactsActionsForgetRequest
+    {
+        AudienceId = "audience_id",
+        ContactId = "contact_id",
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `PostAudiencesContactsActionsForgetRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Segments
+<details><summary><code>client.Segments.<a href="/src/Mailchimp.Marketing/Segments/SegmentsClient.cs">GetSegmentListAsync</a>(GetSegmentListRequest { ... }) -> WithRawResponseTask&lt;GetSegmentListResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the segments of a list. The response contains only metadata. It includes advanced segments and read-only segments that other Mailchimp tools made, for example Google Analytics segments and segments from the AI segment builder. The `read_only` property of each segment shows if you can update it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Segments.GetSegmentListAsync(new GetSegmentListRequest { ListId = "list_id" });
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `GetSegmentListRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.<a href="/src/Mailchimp.Marketing/Segments/SegmentsClient.cs">CreateSegmentAsync</a>(CreateSegmentRequest { ... }) -> WithRawResponseTask&lt;CreateSegmentResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create an advanced segment from a segment definition. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Segments.CreateSegmentAsync(
+    new CreateSegmentRequest
+    {
+        Definition = new SegmentDefinition
+        {
+            Conditions = new global::System.Collections.Generic.List<Dictionary<string, object?>>()
+            {
+                new Dictionary<string, object?>()
+                {
+                    { "field", "merge0" },
+                    { "op", "contains" },
+                    {
+                        "value",
+                        new global::System.Collections.Generic.List<object?>() { "yahoo.com" }
+                    },
+                },
+            },
+            Contacts = new SegmentDefinitionContacts
+            {
+                Email = new SegmentDefinitionContactsEmail
+                {
+                    Marketing =
+                        new global::System.Collections.Generic.List<SegmentDefinitionContactsEmailMarketingItem>()
+                        {
+                            new SegmentDefinitionContactsEmailMarketingItem { Sendable = true },
+                        },
+                },
+            },
+            Match = SegmentDefinitionMatch.All,
+            SchemaVersion = 2,
+        },
+        ListId = "a1b2c3d4e5",
+        Name = "Example Segment",
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CreateSegmentRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.<a href="/src/Mailchimp.Marketing/Segments/SegmentsClient.cs">GetSegmentAsync</a>(GetSegmentRequest { ... }) -> WithRawResponseTask&lt;GetSegmentResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the metadata of a segment. If the segment is not read-only, the response also contains its definition. Read-only segments do not have a definition.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Segments.GetSegmentAsync(new GetSegmentRequest { SegmentId = "segment_id" });
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `GetSegmentRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.<a href="/src/Mailchimp.Marketing/Segments/SegmentsClient.cs">DeleteSegmentAsync</a>(DeleteSegmentRequest { ... }) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an advanced segment. You cannot delete a read-only segment.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Segments.DeleteSegmentAsync(new DeleteSegmentRequest { SegmentId = "segment_id" });
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `DeleteSegmentRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.<a href="/src/Mailchimp.Marketing/Segments/SegmentsClient.cs">UpdateSegmentAsync</a>(UpdateSegmentRequest { ... }) -> WithRawResponseTask&lt;UpdateSegmentResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the name, the definition, or both of an advanced segment. You cannot update a read-only segment. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error. You cannot change `list_id` or `read_only`. If a request includes one of them, the API returns a 400 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Segments.UpdateSegmentAsync(new UpdateSegmentRequest { SegmentId = "segment_id" });
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `UpdateSegmentRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.<a href="/src/Mailchimp.Marketing/Segments/SegmentsClient.cs">CreateSegmentSnapshotAsync</a>(CreateSegmentSnapshotRequest { ... }) -> WithRawResponseTask&lt;CreateSegmentSnapshotResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Start a snapshot of the members of a segment. The API makes the snapshot in the background. Use Get Segment Snapshot to see its status. To snapshot an advanced segment, the account's plan must include advanced segmentation. If it does not, the API returns a 403 error. Other types of segment do not need advanced segmentation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Segments.CreateSegmentSnapshotAsync(
+    new CreateSegmentSnapshotRequest { SegmentId = "segment_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CreateSegmentSnapshotRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.<a href="/src/Mailchimp.Marketing/Segments/SegmentsClient.cs">GetSegmentSnapshotAsync</a>(GetSegmentSnapshotRequest { ... }) -> WithRawResponseTask&lt;GetSegmentSnapshotResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the status of a segment snapshot.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Segments.GetSegmentSnapshotAsync(
+    new GetSegmentSnapshotRequest { SegmentId = "segment_id", SnapshotId = "snapshot_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `GetSegmentSnapshotRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.<a href="/src/Mailchimp.Marketing/Segments/SegmentsClient.cs">GetSegmentSnapshotContactIdListAsync</a>(GetSegmentSnapshotContactIdListRequest { ... }) -> WithRawResponseTask&lt;GetSegmentSnapshotContactIdListResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the contact IDs of the members in a segment snapshot, one page at a time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Segments.GetSegmentSnapshotContactIdListAsync(
+    new GetSegmentSnapshotContactIdListRequest
+    {
+        SegmentId = "segment_id",
+        SnapshotId = "snapshot_id",
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `GetSegmentSnapshotContactIdListRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.<a href="/src/Mailchimp.Marketing/Segments/SegmentsClient.cs">GetSegmentCountAsync</a>(GetSegmentCountRequest { ... }) -> WithRawResponseTask&lt;GetSegmentCountResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the current number of members in a segment. If there is no recent count, the API calculates a new count. The request waits until the count is complete.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Segments.GetSegmentCountAsync(new GetSegmentCountRequest { SegmentId = "segment_id" });
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `GetSegmentCountRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## AuthorizedApps
 <details><summary><code>client.AuthorizedApps.<a href="/src/Mailchimp.Marketing/AuthorizedApps/AuthorizedAppsClient.cs">ListAsync</a>(ListAuthorizedAppsRequest { ... }) -> Pager&lt;ListAuthorizedAppsResponseAppsItem&gt;</code></summary>
 <dl>
@@ -1539,7 +2471,7 @@ await client.BatchWebhooks.ListAsync(new ListBatchWebhooksRequest());
 </dl>
 </details>
 
-<details><summary><code>client.BatchWebhooks.<a href="/src/Mailchimp.Marketing/BatchWebhooks/BatchWebhooksClient.cs">CreateAsync</a>(CreateBatchWebhooksRequest { ... }) -> WithRawResponseTask&lt;BatchWebhook&gt;</code></summary>
+<details><summary><code>client.BatchWebhooks.<a href="/src/Mailchimp.Marketing/BatchWebhooks/BatchWebhooksClient.cs">CreateAsync</a>(CreateBatchWebhooksRequest { ... }) -> WithRawResponseTask&lt;CreateBatchWebhooksResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -3502,7 +4434,7 @@ await client.Campaigns.ListSendChecklistAsync(
 </dl>
 </details>
 
-## ConnectedSites
+## connected-sites
 <details><summary><code>client.ConnectedSites.<a href="/src/Mailchimp.Marketing/ConnectedSites/ConnectedSitesClient.cs">ListAsync</a>(ListConnectedSitesRequest { ... }) -> Pager&lt;ConnectedSite&gt;</code></summary>
 <dl>
 <dd>
@@ -3725,6 +4657,66 @@ await client.ConnectedSites.DeleteAsync(
 </dl>
 </details>
 
+<details><summary><code>client.ConnectedSites.<a href="/src/Mailchimp.Marketing/ConnectedSites/ConnectedSitesClient.cs">PatchConnectedSitesIdAsync</a>(PatchConnectedSitesIdRequest { ... }) -> WithRawResponseTask&lt;ConnectedSite&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a connected site. Only `list_id` can be updated. If the Mailchimp tracking pixel is enabled, its settings are refreshed to use the new list. If that refresh fails, the `list_id` change is kept and an error is returned; retrying the request is safe.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.ConnectedSites.PatchConnectedSitesIdAsync(
+    new PatchConnectedSitesIdRequest
+    {
+        ConnectedSiteId = "connected_site_id",
+        ListId = "1a2df69511",
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `PatchConnectedSitesIdRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.ConnectedSites.<a href="/src/Mailchimp.Marketing/ConnectedSites/ConnectedSitesClient.cs">CreateActionVerifyScriptInstallationAsync</a>(CreateActionVerifyScriptInstallationConnectedSitesRequest { ... }) -> WithRawResponseTask</code></summary>
 <dl>
 <dd>
@@ -3773,6 +4765,118 @@ await client.ConnectedSites.CreateActionVerifyScriptInstallationAsync(
 <dd>
 
 **request:** `CreateActionVerifyScriptInstallationConnectedSitesRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ConnectedSites.<a href="/src/Mailchimp.Marketing/ConnectedSites/ConnectedSitesClient.cs">PostConnectedSitesIdActionsEnablePixelAsync</a>(PostConnectedSitesIdActionsEnablePixelRequest { ... }) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Enable the Mailchimp tracking pixel for a connected site. The connected site should have an associated list (`list_id`, set when creating or updating the connected site); enabling may fail with a 400 error if no list is associated.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.ConnectedSites.PostConnectedSitesIdActionsEnablePixelAsync(
+    new PostConnectedSitesIdActionsEnablePixelRequest { ConnectedSiteId = "connected_site_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `PostConnectedSitesIdActionsEnablePixelRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ConnectedSites.<a href="/src/Mailchimp.Marketing/ConnectedSites/ConnectedSitesClient.cs">PostConnectedSitesIdActionsDisablePixelAsync</a>(PostConnectedSitesIdActionsDisablePixelRequest { ... }) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Disable the Mailchimp tracking pixel for a connected site.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.ConnectedSites.PostConnectedSitesIdActionsDisablePixelAsync(
+    new PostConnectedSitesIdActionsDisablePixelRequest { ConnectedSiteId = "connected_site_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `PostConnectedSitesIdActionsDisablePixelRequest` 
     
 </dd>
 </dl>
@@ -10911,7 +12015,12 @@ Add a new note for a specific subscriber.
 
 ```csharp
 await client.Lists.CreateMemberNoteAsync(
-    new CreateMemberNoteListsRequest { ListId = "list_id", SubscriberHash = "subscriber_hash" }
+    new CreateMemberNoteListsRequest
+    {
+        ListId = "list_id",
+        SubscriberHash = "subscriber_hash",
+        Note = "note",
+    }
 );
 ```
 </dd>
@@ -12593,7 +13702,7 @@ await client.Lists.ListWebhooksAsync(new ListWebhooksListsRequest { ListId = "li
 </dl>
 </details>
 
-<details><summary><code>client.Lists.<a href="/src/Mailchimp.Marketing/Lists/ListsClient.cs">CreateWebhookAsync</a>(CreateWebhookListsRequest { ... }) -> WithRawResponseTask&lt;ListWebhooks&gt;</code></summary>
+<details><summary><code>client.Lists.<a href="/src/Mailchimp.Marketing/Lists/ListsClient.cs">CreateWebhookAsync</a>(CreateWebhookListsRequest { ... }) -> WithRawResponseTask&lt;CreateWebhookListsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -15120,7 +16229,7 @@ Create a new SMS campaign.
 <dd>
 
 ```csharp
-await client.SmsCampaigns.CreateAsync(new CreateSmsCampaignsRequest { Name = "name" });
+await client.SmsCampaigns.CreateAsync(new CreateSmsCampaignsRequest { Name = "name", ListId = 1 });
 ```
 </dd>
 </dl>

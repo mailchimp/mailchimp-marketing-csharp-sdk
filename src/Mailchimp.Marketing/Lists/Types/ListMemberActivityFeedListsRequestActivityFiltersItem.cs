@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
 using Mailchimp.Marketing.Core;
@@ -97,21 +113,6 @@ public readonly record struct ListMemberActivityFeedListsRequestActivityFiltersI
 
     public static readonly ListMemberActivityFeedListsRequestActivityFiltersItem WhatsappDelivered =
         new(Values.WhatsappDelivered);
-
-    public static readonly ListMemberActivityFeedListsRequestActivityFiltersItem WhatsappLinkClick =
-        new(Values.WhatsappLinkClick);
-
-    public static readonly ListMemberActivityFeedListsRequestActivityFiltersItem WhatsappSubscribe =
-        new(Values.WhatsappSubscribe);
-
-    public static readonly ListMemberActivityFeedListsRequestActivityFiltersItem WhatsappSubscriptionPhoneUpdated =
-        new(Values.WhatsappSubscriptionPhoneUpdated);
-
-    public static readonly ListMemberActivityFeedListsRequestActivityFiltersItem WhatsappUnsubscribe =
-        new(Values.WhatsappUnsubscribe);
-
-    public static readonly ListMemberActivityFeedListsRequestActivityFiltersItem WhatsappUsedKeyword =
-        new(Values.WhatsappUsedKeyword);
 
     public ListMemberActivityFeedListsRequestActivityFiltersItem(string value)
     {
@@ -267,16 +268,5 @@ public readonly record struct ListMemberActivityFeedListsRequestActivityFiltersI
         public const string WhatsappBulkSent = "whatsapp_bulk_sent";
 
         public const string WhatsappDelivered = "whatsapp_delivered";
-
-        public const string WhatsappLinkClick = "whatsapp_link_click";
-
-        public const string WhatsappSubscribe = "whatsapp_subscribe";
-
-        public const string WhatsappSubscriptionPhoneUpdated =
-            "whatsapp_subscription_phone_updated";
-
-        public const string WhatsappUnsubscribe = "whatsapp_unsubscribe";
-
-        public const string WhatsappUsedKeyword = "whatsapp_used_keyword";
     }
 }

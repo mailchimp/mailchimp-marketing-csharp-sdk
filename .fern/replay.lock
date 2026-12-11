@@ -1,0 +1,876 @@
+# DO NOT EDIT MANUALLY - Managed by Fern Replay
+version: "1.0"
+generations:
+  - commit_sha: d868e7e4970f2b0ac9f292327b93d0f558d139a5
+    tree_hash: 56111f3f9c4afcd87ee5652b54b949a8a75e7d00
+    timestamp: 2026-09-10T18:10:50.095Z
+    cli_version: unknown
+    generator_versions: {}
+  - commit_sha: 736f29e28b5b05019a7eb86466baffa52dc4df83
+    tree_hash: 1442040958bd032218612776e115a5c73a1a0b10
+    timestamp: 2026-09-10T18:10:50.476Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-csharp-sdk: 2.83.2
+  - commit_sha: d7fb6e3985802b673dfec8bc2d321c2b17d1247a
+    tree_hash: d2c55150d90dd05ad14fadc29d7092a275dc9630
+    timestamp: 2026-09-14T15:45:21.549Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-csharp-sdk: 2.83.2
+  - commit_sha: 31aa4d48f097532cb4b1ac61d77f485d86f73a5c
+    tree_hash: 4c86639994d369f03f2ccb9ec5dbe10a54577175
+    timestamp: 2026-09-16T14:41:00.277Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-csharp-sdk: 2.83.2
+  - commit_sha: e2ebf5beb695136e357fa18b7b4f773e27f7b0ce
+    tree_hash: c60bc26b3a60b7a7622f2d98b511f5dffbbcad2a
+    timestamp: 2026-09-18T18:18:14.180Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-csharp-sdk: 2.83.2
+  - commit_sha: 8de6408ceb4053987dba3c87a609826d849b40e2
+    tree_hash: 11ced095a0d70cae7a25054d000a60bb7c9d5dbb
+    timestamp: 2026-09-21T22:05:18.037Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-csharp-sdk: 2.83.2
+  - commit_sha: 89b208f8a783f7ab635b4088b9d267bab6c5610d
+    tree_hash: d380c092af80592431b18faabb9392d9200496bb
+    timestamp: 2026-09-22T19:08:03.941Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-csharp-sdk: 2.84.1
+current_generation: 89b208f8a783f7ab635b4088b9d267bab6c5610d
+patches:
+  - id: patch-61f797dd
+    content_hash: sha256:da856d6b8e7c82929d5ad066ff52833f69c61c8ae21adc6397b87938815d41ba
+    original_commit: 61f797ddc6477fbf1ec2aefaf6f2e0d36ab6b888
+    original_message: Release 1.0.0
+    original_author: mailchimp-api-bot <idi-api-core@intuit.com>
+    base_generation: d868e7e4970f2b0ac9f292327b93d0f558d139a5
+    files:
+      - .github/workflows/build.yml
+      - .github/workflows/ci.yml
+      - src/Mailchimp.Marketing/Core/Public/Version.cs
+      - src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      - src/Mailchimp.Marketing/MailchimpClient.cs
+    patch_content: |
+      diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+      deleted file mode 100644
+      index 880ac62..0000000
+      --- a/.github/workflows/build.yml
+      +++ /dev/null
+      @@ -1,22 +0,0 @@
+      -name: nuget-publish
+      -
+      -on:
+      -  pull_request:
+      -  push:
+      -    branches:
+      -      - main
+      -
+      -jobs:
+      -  build-and-publish:
+      -    permissions:
+      -      id-token: write
+      -    
+      -    steps:
+      -      - name: NuGet login (OIDC → temp API key)
+      -        uses: NuGet/login@v1
+      -        id: login
+      -        with:
+      -          user: mc-keith
+      -    
+      -      - name: NuGet push
+      -        run: dotnet nuget push artifacts/my-sdk.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
+      \ No newline at end of file
+      diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+      index c1a05d3..748575f 100644
+      --- a/.github/workflows/ci.yml
+      +++ b/.github/workflows/ci.yml
+      @@ -1,3 +1,20 @@
+      +# This workflow filename (ci.yml) is part of the nuget.org Trusted Publishing
+      +# trust-policy contract. Do not rename it without updating the trust policy.
+      +#
+      +# Trusted Publishing setup:
+      +#   1. Go to nuget.org → user menu → Trusted Publishing → create policy.
+      +#   2. Set Repository Owner to your GitHub org/user, Repository to the repo name,
+      +#      Workflow File to "ci.yml" (filename only, no path).
+      +#   3. Choose the policy owner (org or personal account); it applies to all
+      +#      packages owned by that owner.
+      +#   4. Add a NUGET_USER secret to this repo containing your nuget.org profile
+      +#      name (not your email).
+      +#   5. Private-repo policies are temporarily active for 7 days. Run the workflow
+      +#      once inside that window so the first successful login binds the repo/owner
+      +#      IDs and makes the policy permanent.
+      +#   6. After migrating, remove any old NUGET_API_KEY secret (a stale key can
+      +#      interfere with OIDC login).
+      +
+       name: ci
+       
+       on: [push]
+      @@ -39,3 +56,42 @@ jobs:
+       
+             - name: Test
+               run: dotnet test src/Mailchimp.Marketing.Test/Mailchimp.Marketing.Test.csproj --no-restore --no-build -c Release
+      +
+      +  publish:
+      +    needs: [ci]
+      +    if: github.event_name == 'push' && contains(github.ref, 'refs/tags/')
+      +    runs-on: ubuntu-latest
+      +    permissions:
+      +      contents: read    # Required for checkout
+      +      id-token: write   # Required for NuGet Trusted Publishing (OIDC)
+      +    steps:
+      +      - name: Checkout repo
+      +        uses: actions/checkout@v6
+      +
+      +      - name: Setup .NET
+      +        uses: actions/setup-dotnet@v5
+      +        with:
+      +          dotnet-version: 10.x
+      +
+      +      - name: Install tools
+      +        run: dotnet tool restore
+      +
+      +      - name: Restore dependencies
+      +        run: dotnet restore src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      +
+      +      - name: Build
+      +        run: dotnet build src/Mailchimp.Marketing/Mailchimp.Marketing.csproj --no-restore -c Release
+      +
+      +      - name: Pack
+      +        run: dotnet pack src/Mailchimp.Marketing/Mailchimp.Marketing.csproj --no-build --no-restore -c Release
+      +
+      +      - name: NuGet login (OIDC → temp API key)
+      +        uses: NuGet/login@v1
+      +        id: login
+      +        with:
+      +          user: ${{ secrets.NUGET_USER }}
+      +
+      +      - name: Publish to NuGet.org
+      +        env:
+      +          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+      +        run: dotnet nuget push src/Mailchimp.Marketing/bin/Release/*.nupkg --api-key "$NUGET_API_KEY" --source "nuget.org" --skip-duplicate
+      diff --git a/src/Mailchimp.Marketing/Core/Public/Version.cs b/src/Mailchimp.Marketing/Core/Public/Version.cs
+      index d2b558a..b5847c4 100644
+      --- a/src/Mailchimp.Marketing/Core/Public/Version.cs
+      +++ b/src/Mailchimp.Marketing/Core/Public/Version.cs
+      @@ -3,5 +3,5 @@ namespace Mailchimp.Marketing;
+       [Serializable]
+       internal class Version
+       {
+      -    public const string Current = "0.0.216";
+      +    public const string Current = "1.0.0";
+       }
+      diff --git a/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj b/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      index 296dd50..3f63618 100644
+      --- a/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      +++ b/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      @@ -4,7 +4,7 @@
+           <ImplicitUsings>enable</ImplicitUsings>
+           <LangVersion>12</LangVersion>
+           <Nullable>enable</Nullable>
+      -    <Version>0.0.216</Version>
+      +    <Version>1.0.0</Version>
+           <AssemblyVersion>$(Version)</AssemblyVersion>
+           <FileVersion>$(Version)</FileVersion>
+           <PackageReadmeFile Condition="Exists('..\..\README.md')">README.md</PackageReadmeFile>
+      diff --git a/src/Mailchimp.Marketing/MailchimpClient.cs b/src/Mailchimp.Marketing/MailchimpClient.cs
+      index 76e92dd..be59fbe 100644
+      --- a/src/Mailchimp.Marketing/MailchimpClient.cs
+      +++ b/src/Mailchimp.Marketing/MailchimpClient.cs
+      @@ -15,6 +15,7 @@ public partial class MailchimpClient : IMailchimpClient
+                       { "X-Fern-Language", "C#" },
+                       { "X-Fern-SDK-Name", "Mailchimp.Marketing" },
+                       { "X-Fern-SDK-Version", global::Mailchimp.Marketing.Version.Current },
+      +                { "User-Agent", "Mailchimp.Marketing/1.0.0" },
+                   }
+               );
+               foreach (var header in platformHeaders)
+    theirs_snapshot:
+      .github/workflows/ci.yml: |
+        # This workflow filename (ci.yml) is part of the nuget.org Trusted Publishing
+        # trust-policy contract. Do not rename it without updating the trust policy.
+        #
+        # Trusted Publishing setup:
+        #   1. Go to nuget.org → user menu → Trusted Publishing → create policy.
+        #   2. Set Repository Owner to your GitHub org/user, Repository to the repo name,
+        #      Workflow File to "ci.yml" (filename only, no path).
+        #   3. Choose the policy owner (org or personal account); it applies to all
+        #      packages owned by that owner.
+        #   4. Add a NUGET_USER secret to this repo containing your nuget.org profile
+        #      name (not your email).
+        #   5. Private-repo policies are temporarily active for 7 days. Run the workflow
+        #      once inside that window so the first successful login binds the repo/owner
+        #      IDs and makes the policy permanent.
+        #   6. After migrating, remove any old NUGET_API_KEY secret (a stale key can
+        #      interfere with OIDC login).
+
+        name: ci
+
+        on: [push]
+
+        concurrency:
+          group: ${{ github.workflow }}-${{ github.ref }}
+          cancel-in-progress: false
+
+        env:
+          DOTNET_NOLOGO: true
+
+        jobs:
+          ci:
+            runs-on: ubuntu-latest
+
+            steps:
+              - name: Checkout repo
+                uses: actions/checkout@v6
+
+              - name: Setup .NET
+                uses: actions/setup-dotnet@v5
+                with:
+                  dotnet-version: 10.x
+
+              - name: Install tools
+                run: dotnet tool restore
+
+              - name: Restore dependencies
+                run: dotnet restore src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+
+              - name: Build
+                run: dotnet build src/Mailchimp.Marketing/Mailchimp.Marketing.csproj --no-restore -c Release
+
+              - name: Restore test dependencies
+                run: dotnet restore src/Mailchimp.Marketing.Test/Mailchimp.Marketing.Test.csproj
+
+              - name: Build tests
+                run: dotnet build src/Mailchimp.Marketing.Test/Mailchimp.Marketing.Test.csproj --no-restore -c Release
+
+              - name: Test
+                run: dotnet test src/Mailchimp.Marketing.Test/Mailchimp.Marketing.Test.csproj --no-restore --no-build -c Release
+
+          publish:
+            needs: [ci]
+            if: github.event_name == 'push' && contains(github.ref, 'refs/tags/')
+            runs-on: ubuntu-latest
+            permissions:
+              contents: read    # Required for checkout
+              id-token: write   # Required for NuGet Trusted Publishing (OIDC)
+            steps:
+              - name: Checkout repo
+                uses: actions/checkout@v6
+
+              - name: Setup .NET
+                uses: actions/setup-dotnet@v5
+                with:
+                  dotnet-version: 10.x
+
+              - name: Install tools
+                run: dotnet tool restore
+
+              - name: Restore dependencies
+                run: dotnet restore src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+
+              - name: Build
+                run: dotnet build src/Mailchimp.Marketing/Mailchimp.Marketing.csproj --no-restore -c Release
+
+              - name: Pack
+                run: dotnet pack src/Mailchimp.Marketing/Mailchimp.Marketing.csproj --no-build --no-restore -c Release
+
+              - name: NuGet login (OIDC → temp API key)
+                uses: NuGet/login@v1
+                id: login
+                with:
+                  user: ${{ secrets.NUGET_USER }}
+
+              - name: Publish to NuGet.org
+                env:
+                  NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+                run: dotnet nuget push src/Mailchimp.Marketing/bin/Release/*.nupkg --api-key "$NUGET_API_KEY" --source "nuget.org" --skip-duplicate
+      src/Mailchimp.Marketing/Core/Public/Version.cs: |
+        namespace Mailchimp.Marketing;
+
+        [Serializable]
+        internal class Version
+        {
+            public const string Current = "1.0.0";
+        }
+      src/Mailchimp.Marketing/Mailchimp.Marketing.csproj: |
+        <Project Sdk="Microsoft.NET.Sdk">
+          <PropertyGroup>
+            <TargetFrameworks>net462;net8.0;net9.0;netstandard2.0</TargetFrameworks>
+            <ImplicitUsings>enable</ImplicitUsings>
+            <LangVersion>12</LangVersion>
+            <Nullable>enable</Nullable>
+            <Version>1.0.0</Version>
+            <AssemblyVersion>$(Version)</AssemblyVersion>
+            <FileVersion>$(Version)</FileVersion>
+            <PackageReadmeFile Condition="Exists('..\..\README.md')">README.md</PackageReadmeFile>
+            <GenerateDocumentationFile>true</GenerateDocumentationFile>
+            <NoWarn>$(NoWarn);CS1591</NoWarn>
+            <PackageProjectUrl>https://github.com/mailchimp/mailchimp-marketing-csharp-sdk</PackageProjectUrl>
+            <RepositoryUrl>https://github.com/mailchimp/mailchimp-marketing-csharp-sdk</RepositoryUrl>
+            <RepositoryType>git</RepositoryType>
+            <PolySharpIncludeRuntimeSupportedAttributes>true</PolySharpIncludeRuntimeSupportedAttributes>
+          </PropertyGroup>
+
+          <PropertyGroup>
+            <UsePortableDateOnly>false</UsePortableDateOnly>
+          </PropertyGroup>
+          <PropertyGroup Condition="'$(TargetFramework)' == 'net462' Or '$(TargetFramework)' == 'netstandard2.0'">
+            <DefineConstants>$(DefineConstants);USE_PORTABLE_DATE_ONLY</DefineConstants>
+            <UsePortableDateOnly>true</UsePortableDateOnly>
+          </PropertyGroup>
+          <ItemGroup Condition="'$(TargetFramework)' == 'net462' Or '$(TargetFramework)' == 'netstandard2.0'">
+            <Using Include="System.Net.Http" />
+            <Using Include="System.Collections.Generic" />
+            <Using Include="System.Linq" />
+            <Using Include="System.Threading" />
+            <Using Include="System.Threading.Tasks" />
+          </ItemGroup>
+          <ItemGroup Condition="'$(UsePortableDateOnly)' == 'true'">
+            <PackageReference Include="Portable.System.DateTimeOnly" Version="9.0.1" />
+          </ItemGroup>
+          <ItemGroup Condition="'$(UsePortableDateOnly)' == 'false'">
+            <Compile Remove="Core\DateOnlyConverter.cs" />
+          </ItemGroup>
+          <ItemGroup>
+            <PackageReference Include="PolySharp" Version="1.15.0">
+              <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+              <PrivateAssets>all</PrivateAssets>
+            </PackageReference>
+            <PackageReference Include="OneOf" Version="3.0.271" />
+            <PackageReference Include="OneOf.Extended" Version="3.0.271" />
+            <PackageReference Include="System.Net.Http" Version="[4.3.4,)" />
+            <PackageReference Include="System.Text.RegularExpressions" Version="[4.3.1,)" />
+          </ItemGroup>
+          <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
+            <PackageReference Include="System.Text.Json" Version="9.0.9" />
+          </ItemGroup>
+
+          <ItemGroup>
+            <None
+              Include="..\..\README.md"
+              Pack="true"
+              PackagePath=""
+              Condition="Exists('..\..\README.md')"
+            />
+          </ItemGroup>
+
+          <ItemGroup>
+            <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+              <_Parameter1>Mailchimp.Marketing.Test</_Parameter1>
+            </AssemblyAttribute>
+          </ItemGroup>
+
+          <Import
+            Project="Mailchimp.Marketing.Custom.props"
+            Condition="Exists('Mailchimp.Marketing.Custom.props')"
+          />
+        </Project>
+      src/Mailchimp.Marketing/MailchimpClient.cs: |
+        using Mailchimp.Marketing.Core;
+
+        namespace Mailchimp.Marketing;
+
+        public partial class MailchimpClient : IMailchimpClient
+        {
+            private readonly RawClient _client;
+
+            public MailchimpClient(string? token = null, ClientOptions? clientOptions = null)
+            {
+                clientOptions ??= new ClientOptions();
+                var platformHeaders = new Headers(
+                    new Dictionary<string, string>()
+                    {
+                        { "X-Fern-Language", "C#" },
+                        { "X-Fern-SDK-Name", "Mailchimp.Marketing" },
+                        { "X-Fern-SDK-Version", global::Mailchimp.Marketing.Version.Current },
+                        { "User-Agent", "Mailchimp.Marketing/1.0.0" },
+                    }
+                );
+                foreach (var header in platformHeaders)
+                {
+                    if (!clientOptions.Headers.ContainsKey(header.Key))
+                    {
+                        clientOptions.Headers[header.Key] = header.Value;
+                    }
+                }
+                var clientOptionsWithAuth = clientOptions.Clone();
+                var authHeaders = new Headers(
+                    new Dictionary<string, string>() { { "Authorization", $"Bearer {token ?? ""}" } }
+                );
+                foreach (var header in authHeaders)
+                {
+                    clientOptionsWithAuth.Headers[header.Key] = header.Value;
+                }
+                _client = new RawClient(clientOptionsWithAuth);
+                Root = new RootClient(_client);
+                AccountExports = new AccountExportsClient(_client);
+                ActivityFeed = new ActivityFeedClient(_client);
+                Audiences = new AudiencesClient(_client);
+                AuthorizedApps = new AuthorizedAppsClient(_client);
+                Automations = new AutomationsClient(_client);
+                BatchWebhooks = new BatchWebhooksClient(_client);
+                Batches = new BatchesClient(_client);
+                CampaignFolders = new CampaignFoldersClient(_client);
+                Campaigns = new CampaignsClient(_client);
+                ConnectedSites = new ConnectedSitesClient(_client);
+                Conversations = new ConversationsClient(_client);
+                CustomerJourneys = new CustomerJourneysClient(_client);
+                Ecommerce = new EcommerceClient(_client);
+                FacebookAds = new FacebookAdsClient(_client);
+                FileManager = new FileManagerClient(_client);
+                LandingPages = new LandingPagesClient(_client);
+                Lists = new ListsClient(_client);
+                Surveys = new SurveysClient(_client);
+                Ping = new PingClient(_client);
+                Reporting = new ReportingClient(_client);
+                Reports = new ReportsClient(_client);
+                SearchCampaigns = new SearchCampaignsClient(_client);
+                SmsCampaigns = new SmsCampaignsClient(_client);
+                SearchMembers = new SearchMembersClient(_client);
+                TemplateFolders = new TemplateFoldersClient(_client);
+                Templates = new TemplatesClient(_client);
+                VerifiedDomains = new VerifiedDomainsClient(_client);
+            }
+
+            public IRootClient Root { get; }
+
+            public IAccountExportsClient AccountExports { get; }
+
+            public IActivityFeedClient ActivityFeed { get; }
+
+            public IAudiencesClient Audiences { get; }
+
+            public IAuthorizedAppsClient AuthorizedApps { get; }
+
+            public IAutomationsClient Automations { get; }
+
+            public IBatchWebhooksClient BatchWebhooks { get; }
+
+            public IBatchesClient Batches { get; }
+
+            public ICampaignFoldersClient CampaignFolders { get; }
+
+            public ICampaignsClient Campaigns { get; }
+
+            public IConnectedSitesClient ConnectedSites { get; }
+
+            public IConversationsClient Conversations { get; }
+
+            public ICustomerJourneysClient CustomerJourneys { get; }
+
+            public IEcommerceClient Ecommerce { get; }
+
+            public IFacebookAdsClient FacebookAds { get; }
+
+            public IFileManagerClient FileManager { get; }
+
+            public ILandingPagesClient LandingPages { get; }
+
+            public IListsClient Lists { get; }
+
+            public ISurveysClient Surveys { get; }
+
+            public IPingClient Ping { get; }
+
+            public IReportingClient Reporting { get; }
+
+            public IReportsClient Reports { get; }
+
+            public ISearchCampaignsClient SearchCampaigns { get; }
+
+            public ISmsCampaignsClient SmsCampaigns { get; }
+
+            public ISearchMembersClient SearchMembers { get; }
+
+            public ITemplateFoldersClient TemplateFolders { get; }
+
+            public ITemplatesClient Templates { get; }
+
+            public IVerifiedDomainsClient VerifiedDomains { get; }
+        }
+    status: unresolved
+  - id: patch-25c619ec
+    content_hash: sha256:c3236cda60634fa83a1bd844a0723fd38bf5db2d3348ed2493e3a8d47d53b8b2
+    original_commit: 25c619ec3dc878d273de9d3fc731fdf877f6ce35
+    original_message: Release 1.0.1
+    original_author: mailchimp-api-bot <idi-api-core@intuit.com>
+    base_generation: d868e7e4970f2b0ac9f292327b93d0f558d139a5
+    files:
+      - src/Mailchimp.Marketing/Core/Public/Version.cs
+      - src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      - src/Mailchimp.Marketing/MailchimpClient.cs
+    patch_content: |
+      diff --git a/src/Mailchimp.Marketing/Core/Public/Version.cs b/src/Mailchimp.Marketing/Core/Public/Version.cs
+      index b5847c4..7f5297b 100644
+      --- a/src/Mailchimp.Marketing/Core/Public/Version.cs
+      +++ b/src/Mailchimp.Marketing/Core/Public/Version.cs
+      @@ -3,5 +3,5 @@ namespace Mailchimp.Marketing;
+       [Serializable]
+       internal class Version
+       {
+      -    public const string Current = "1.0.0";
+      +    public const string Current = "1.0.1";
+       }
+      diff --git a/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj b/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      index 3f63618..7973b6a 100644
+      --- a/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      +++ b/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      @@ -4,7 +4,7 @@
+           <ImplicitUsings>enable</ImplicitUsings>
+           <LangVersion>12</LangVersion>
+           <Nullable>enable</Nullable>
+      -    <Version>1.0.0</Version>
+      +    <Version>1.0.1</Version>
+           <AssemblyVersion>$(Version)</AssemblyVersion>
+           <FileVersion>$(Version)</FileVersion>
+           <PackageReadmeFile Condition="Exists('..\..\README.md')">README.md</PackageReadmeFile>
+      diff --git a/src/Mailchimp.Marketing/MailchimpClient.cs b/src/Mailchimp.Marketing/MailchimpClient.cs
+      index be59fbe..8f22e3c 100644
+      --- a/src/Mailchimp.Marketing/MailchimpClient.cs
+      +++ b/src/Mailchimp.Marketing/MailchimpClient.cs
+      @@ -15,7 +15,7 @@ public partial class MailchimpClient : IMailchimpClient
+                       { "X-Fern-Language", "C#" },
+                       { "X-Fern-SDK-Name", "Mailchimp.Marketing" },
+                       { "X-Fern-SDK-Version", global::Mailchimp.Marketing.Version.Current },
+      -                { "User-Agent", "Mailchimp.Marketing/1.0.0" },
+      +                { "User-Agent", "Mailchimp.Marketing/1.0.1" },
+                   }
+               );
+               foreach (var header in platformHeaders)
+    theirs_snapshot:
+      src/Mailchimp.Marketing/Core/Public/Version.cs: |
+        namespace Mailchimp.Marketing;
+
+        [Serializable]
+        internal class Version
+        {
+            public const string Current = "1.0.1";
+        }
+      src/Mailchimp.Marketing/Mailchimp.Marketing.csproj: |
+        <Project Sdk="Microsoft.NET.Sdk">
+          <PropertyGroup>
+            <TargetFrameworks>net462;net8.0;net9.0;netstandard2.0</TargetFrameworks>
+            <ImplicitUsings>enable</ImplicitUsings>
+            <LangVersion>12</LangVersion>
+            <Nullable>enable</Nullable>
+            <Version>1.0.1</Version>
+            <AssemblyVersion>$(Version)</AssemblyVersion>
+            <FileVersion>$(Version)</FileVersion>
+            <PackageReadmeFile Condition="Exists('..\..\README.md')">README.md</PackageReadmeFile>
+            <GenerateDocumentationFile>true</GenerateDocumentationFile>
+            <NoWarn>$(NoWarn);CS1591</NoWarn>
+            <PackageProjectUrl>https://github.com/mailchimp/mailchimp-marketing-csharp-sdk</PackageProjectUrl>
+            <RepositoryUrl>https://github.com/mailchimp/mailchimp-marketing-csharp-sdk</RepositoryUrl>
+            <RepositoryType>git</RepositoryType>
+            <PolySharpIncludeRuntimeSupportedAttributes>true</PolySharpIncludeRuntimeSupportedAttributes>
+          </PropertyGroup>
+
+          <PropertyGroup>
+            <UsePortableDateOnly>false</UsePortableDateOnly>
+          </PropertyGroup>
+          <PropertyGroup Condition="'$(TargetFramework)' == 'net462' Or '$(TargetFramework)' == 'netstandard2.0'">
+            <DefineConstants>$(DefineConstants);USE_PORTABLE_DATE_ONLY</DefineConstants>
+            <UsePortableDateOnly>true</UsePortableDateOnly>
+          </PropertyGroup>
+          <ItemGroup Condition="'$(TargetFramework)' == 'net462' Or '$(TargetFramework)' == 'netstandard2.0'">
+            <Using Include="System.Net.Http" />
+            <Using Include="System.Collections.Generic" />
+            <Using Include="System.Linq" />
+            <Using Include="System.Threading" />
+            <Using Include="System.Threading.Tasks" />
+          </ItemGroup>
+          <ItemGroup Condition="'$(UsePortableDateOnly)' == 'true'">
+            <PackageReference Include="Portable.System.DateTimeOnly" Version="9.0.1" />
+          </ItemGroup>
+          <ItemGroup Condition="'$(UsePortableDateOnly)' == 'false'">
+            <Compile Remove="Core\DateOnlyConverter.cs" />
+          </ItemGroup>
+          <ItemGroup>
+            <PackageReference Include="PolySharp" Version="1.15.0">
+              <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+              <PrivateAssets>all</PrivateAssets>
+            </PackageReference>
+            <PackageReference Include="OneOf" Version="3.0.271" />
+            <PackageReference Include="OneOf.Extended" Version="3.0.271" />
+            <PackageReference Include="System.Net.Http" Version="[4.3.4,)" />
+            <PackageReference Include="System.Text.RegularExpressions" Version="[4.3.1,)" />
+          </ItemGroup>
+          <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
+            <PackageReference Include="System.Text.Json" Version="9.0.9" />
+          </ItemGroup>
+
+          <ItemGroup>
+            <None
+              Include="..\..\README.md"
+              Pack="true"
+              PackagePath=""
+              Condition="Exists('..\..\README.md')"
+            />
+          </ItemGroup>
+
+          <ItemGroup>
+            <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+              <_Parameter1>Mailchimp.Marketing.Test</_Parameter1>
+            </AssemblyAttribute>
+          </ItemGroup>
+
+          <Import
+            Project="Mailchimp.Marketing.Custom.props"
+            Condition="Exists('Mailchimp.Marketing.Custom.props')"
+          />
+        </Project>
+      src/Mailchimp.Marketing/MailchimpClient.cs: |
+        using Mailchimp.Marketing.Core;
+
+        namespace Mailchimp.Marketing;
+
+        public partial class MailchimpClient : IMailchimpClient
+        {
+            private readonly RawClient _client;
+
+            public MailchimpClient(string? token = null, ClientOptions? clientOptions = null)
+            {
+                clientOptions ??= new ClientOptions();
+                var platformHeaders = new Headers(
+                    new Dictionary<string, string>()
+                    {
+                        { "X-Fern-Language", "C#" },
+                        { "X-Fern-SDK-Name", "Mailchimp.Marketing" },
+                        { "X-Fern-SDK-Version", global::Mailchimp.Marketing.Version.Current },
+                        { "User-Agent", "Mailchimp.Marketing/1.0.1" },
+                    }
+                );
+                foreach (var header in platformHeaders)
+                {
+                    if (!clientOptions.Headers.ContainsKey(header.Key))
+                    {
+                        clientOptions.Headers[header.Key] = header.Value;
+                    }
+                }
+                var clientOptionsWithAuth = clientOptions.Clone();
+                var authHeaders = new Headers(
+                    new Dictionary<string, string>() { { "Authorization", $"Bearer {token ?? ""}" } }
+                );
+                foreach (var header in authHeaders)
+                {
+                    clientOptionsWithAuth.Headers[header.Key] = header.Value;
+                }
+                _client = new RawClient(clientOptionsWithAuth);
+                Root = new RootClient(_client);
+                AccountExports = new AccountExportsClient(_client);
+                ActivityFeed = new ActivityFeedClient(_client);
+                Audiences = new AudiencesClient(_client);
+                AuthorizedApps = new AuthorizedAppsClient(_client);
+                Automations = new AutomationsClient(_client);
+                BatchWebhooks = new BatchWebhooksClient(_client);
+                Batches = new BatchesClient(_client);
+                CampaignFolders = new CampaignFoldersClient(_client);
+                Campaigns = new CampaignsClient(_client);
+                ConnectedSites = new ConnectedSitesClient(_client);
+                Conversations = new ConversationsClient(_client);
+                CustomerJourneys = new CustomerJourneysClient(_client);
+                Ecommerce = new EcommerceClient(_client);
+                FacebookAds = new FacebookAdsClient(_client);
+                FileManager = new FileManagerClient(_client);
+                LandingPages = new LandingPagesClient(_client);
+                Lists = new ListsClient(_client);
+                Surveys = new SurveysClient(_client);
+                Ping = new PingClient(_client);
+                Reporting = new ReportingClient(_client);
+                Reports = new ReportsClient(_client);
+                SearchCampaigns = new SearchCampaignsClient(_client);
+                SmsCampaigns = new SmsCampaignsClient(_client);
+                SearchMembers = new SearchMembersClient(_client);
+                TemplateFolders = new TemplateFoldersClient(_client);
+                Templates = new TemplatesClient(_client);
+                VerifiedDomains = new VerifiedDomainsClient(_client);
+            }
+
+            public IRootClient Root { get; }
+
+            public IAccountExportsClient AccountExports { get; }
+
+            public IActivityFeedClient ActivityFeed { get; }
+
+            public IAudiencesClient Audiences { get; }
+
+            public IAuthorizedAppsClient AuthorizedApps { get; }
+
+            public IAutomationsClient Automations { get; }
+
+            public IBatchWebhooksClient BatchWebhooks { get; }
+
+            public IBatchesClient Batches { get; }
+
+            public ICampaignFoldersClient CampaignFolders { get; }
+
+            public ICampaignsClient Campaigns { get; }
+
+            public IConnectedSitesClient ConnectedSites { get; }
+
+            public IConversationsClient Conversations { get; }
+
+            public ICustomerJourneysClient CustomerJourneys { get; }
+
+            public IEcommerceClient Ecommerce { get; }
+
+            public IFacebookAdsClient FacebookAds { get; }
+
+            public IFileManagerClient FileManager { get; }
+
+            public ILandingPagesClient LandingPages { get; }
+
+            public IListsClient Lists { get; }
+
+            public ISurveysClient Surveys { get; }
+
+            public IPingClient Ping { get; }
+
+            public IReportingClient Reporting { get; }
+
+            public IReportsClient Reports { get; }
+
+            public ISearchCampaignsClient SearchCampaigns { get; }
+
+            public ISmsCampaignsClient SmsCampaigns { get; }
+
+            public ISearchMembersClient SearchMembers { get; }
+
+            public ITemplateFoldersClient TemplateFolders { get; }
+
+            public ITemplatesClient Templates { get; }
+
+            public IVerifiedDomainsClient VerifiedDomains { get; }
+        }
+    status: unresolved
+  - id: patch-ca68b98f
+    content_hash: sha256:0f5417c7bdf4659291dca6dbcc227c5cd3b397a654db623e79701e3ecc8a04d5
+    original_commit: ca68b98f93e10b4f4bc66a90ead2de428c2b1502
+    original_message: Add Nuget GH action for publishing package
+    original_author: Keith Baxter <keith_baxter@intuit.com>
+    base_generation: 89b208f8a783f7ab635b4088b9d267bab6c5610d
+    files:
+      - .github/workflows/build.yml
+    patch_content: |
+      diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+      new file mode 100644
+      index 0000000..880ac62
+      --- /dev/null
+      +++ b/.github/workflows/build.yml
+      @@ -0,0 +1,22 @@
+      +name: nuget-publish
+      +
+      +on:
+      +  pull_request:
+      +  push:
+      +    branches:
+      +      - main
+      +
+      +jobs:
+      +  build-and-publish:
+      +    permissions:
+      +      id-token: write
+      +    
+      +    steps:
+      +      - name: NuGet login (OIDC → temp API key)
+      +        uses: NuGet/login@v1
+      +        id: login
+      +        with:
+      +          user: mc-keith
+      +    
+      +      - name: NuGet push
+      +        run: dotnet nuget push artifacts/my-sdk.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
+      \ No newline at end of file
+    theirs_snapshot:
+      .github/workflows/build.yml: |-
+        name: nuget-publish
+
+        on:
+          pull_request:
+          push:
+            branches:
+              - main
+
+        jobs:
+          build-and-publish:
+            permissions:
+              id-token: write
+            
+            steps:
+              - name: NuGet login (OIDC → temp API key)
+                uses: NuGet/login@v1
+                id: login
+                with:
+                  user: mc-keith
+            
+              - name: NuGet push
+                run: dotnet nuget push artifacts/my-sdk.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
+    user_owned: true
+  - id: patch-33e0fd49
+    content_hash: sha256:0f5417c7bdf4659291dca6dbcc227c5cd3b397a654db623e79701e3ecc8a04d5
+    original_commit: 33e0fd49f7ef853abfa66c1dc36977960c9edb61
+    original_message: Update actions metadata
+    original_author: Keith Baxter <keith_baxter@intuit.com>
+    base_generation: 89b208f8a783f7ab635b4088b9d267bab6c5610d
+    files:
+      - .github/workflows/build.yml
+    patch_content: |
+      diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+      new file mode 100644
+      index 0000000..880ac62
+      --- /dev/null
+      +++ b/.github/workflows/build.yml
+      @@ -0,0 +1,22 @@
+      +name: nuget-publish
+      +
+      +on:
+      +  pull_request:
+      +  push:
+      +    branches:
+      +      - main
+      +
+      +jobs:
+      +  build-and-publish:
+      +    permissions:
+      +      id-token: write
+      +    
+      +    steps:
+      +      - name: NuGet login (OIDC → temp API key)
+      +        uses: NuGet/login@v1
+      +        id: login
+      +        with:
+      +          user: mc-keith
+      +    
+      +      - name: NuGet push
+      +        run: dotnet nuget push artifacts/my-sdk.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
+      \ No newline at end of file
+    theirs_snapshot:
+      .github/workflows/build.yml: |-
+        name: nuget-publish
+
+        on:
+          pull_request:
+          push:
+            branches:
+              - main
+
+        jobs:
+          build-and-publish:
+            permissions:
+              id-token: write
+            
+            steps:
+              - name: NuGet login (OIDC → temp API key)
+                uses: NuGet/login@v1
+                id: login
+                with:
+                  user: mc-keith
+            
+              - name: NuGet push
+                run: dotnet nuget push artifacts/my-sdk.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
+    user_owned: true

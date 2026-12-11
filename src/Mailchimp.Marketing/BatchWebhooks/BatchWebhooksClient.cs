@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 using global::System.Text.Json;
 using Mailchimp.Marketing.Core;
 
@@ -111,7 +127,7 @@ public partial class BatchWebhooksClient : IBatchWebhooksClient
         }
     }
 
-    private async Task<WithRawResponse<BatchWebhook>> CreateAsyncCore(
+    private async Task<WithRawResponse<CreateBatchWebhooksResponse>> CreateAsyncCore(
         CreateBatchWebhooksRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
@@ -148,8 +164,10 @@ public partial class BatchWebhooksClient : IBatchWebhooksClient
                 .ConfigureAwait(false);
             try
             {
-                var responseData = JsonUtils.Deserialize<BatchWebhook>(responseBody)!;
-                return new WithRawResponse<BatchWebhook>()
+                var responseData = JsonUtils.Deserialize<CreateBatchWebhooksResponse>(
+                    responseBody
+                )!;
+                return new WithRawResponse<CreateBatchWebhooksResponse>()
                 {
                     Data = responseData,
                     RawResponse = new Mailchimp.Marketing.RawResponse()
@@ -472,13 +490,13 @@ public partial class BatchWebhooksClient : IBatchWebhooksClient
     ///     new CreateBatchWebhooksRequest { Url = "http://yourdomain.com/webhook" }
     /// );
     /// </code></example>
-    public WithRawResponseTask<BatchWebhook> CreateAsync(
+    public WithRawResponseTask<CreateBatchWebhooksResponse> CreateAsync(
         CreateBatchWebhooksRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     )
     {
-        return new WithRawResponseTask<BatchWebhook>(
+        return new WithRawResponseTask<CreateBatchWebhooksResponse>(
             CreateAsyncCore(request, options, cancellationToken)
         );
     }
