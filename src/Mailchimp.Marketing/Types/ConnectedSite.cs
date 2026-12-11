@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
 using Mailchimp.Marketing.Core;
@@ -41,6 +57,20 @@ public record ConnectedSite : IJsonOnDeserialized
     [JsonAccess(JsonAccessType.ReadOnly)]
     [JsonPropertyName("foreign_id")]
     public string? ForeignId { get; set; }
+
+    /// <summary>
+    /// Whether the Mailchimp tracking pixel is enabled for this connected site.
+    /// </summary>
+    [JsonAccess(JsonAccessType.ReadOnly)]
+    [JsonPropertyName("is_pixel_enabled")]
+    public bool? IsPixelEnabled { get; set; }
+
+    /// <summary>
+    /// The unique identifier for the list associated with the connected site, if any. Required before enabling the Mailchimp tracking pixel.
+    /// </summary>
+    [JsonAccess(JsonAccessType.ReadOnly)]
+    [JsonPropertyName("list_id")]
+    public string? ListId { get; set; }
 
     /// <summary>
     /// The platform of the connected site.
