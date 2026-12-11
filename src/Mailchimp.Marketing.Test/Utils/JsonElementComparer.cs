@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 using global::System.Text.Json;
 using NUnit.Framework.Constraints;
 
@@ -126,9 +142,23 @@ public class JsonElementComparer : IEqualityComparer<JsonElement>
 
     private bool IsLikelyDateTimeString(string? str)
     {
-        // Simple heuristic to identify likely ISO date time strings
         return str is not null
-            && (str.Contains("T") && (str.EndsWith("Z") || str.Contains("+") || str.Contains("-")));
+            && (IsLikelyIso8601DateTimeString(str) || IsLikelyRfc2822DateTimeString(str));
+    }
+
+    private static bool IsLikelyIso8601DateTimeString(string str)
+    {
+        return str.Contains("T") && (str.EndsWith("Z") || str.Contains("+") || str.Contains("-"));
+    }
+
+    // e.g. "Mon, 15 Jan 2024 09:30:00 +0000"
+    private static bool IsLikelyRfc2822DateTimeString(string str)
+    {
+        return str.Length > 4
+            && char.IsLetter(str[0])
+            && char.IsLetter(str[1])
+            && char.IsLetter(str[2])
+            && str[3] == ',';
     }
 
     private bool AreEquivalentDateTimeStrings(string str1, string str2)
