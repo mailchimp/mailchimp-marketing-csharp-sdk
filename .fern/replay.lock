@@ -42,7 +42,13 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-csharp-sdk: 2.84.1
-current_generation: 89b208f8a783f7ab635b4088b9d267bab6c5610d
+  - commit_sha: 1127596bf63282cc173d3a6bb99a3f54e942cd2d
+    tree_hash: 77ea5de69f3dd962a3ceedb1d0ecfd25c3ef4c27
+    timestamp: 2026-12-11T18:04:37.880Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-csharp-sdk: 2.96.0
+current_generation: 1127596bf63282cc173d3a6bb99a3f54e942cd2d
 patches:
   - id: patch-61f797dd
     content_hash: sha256:da856d6b8e7c82929d5ad066ff52833f69c61c8ae21adc6397b87938815d41ba
@@ -753,7 +759,7 @@ patches:
     original_commit: ca68b98f93e10b4f4bc66a90ead2de428c2b1502
     original_message: Add Nuget GH action for publishing package
     original_author: Keith Baxter <keith_baxter@intuit.com>
-    base_generation: 89b208f8a783f7ab635b4088b9d267bab6c5610d
+    base_generation: 1127596bf63282cc173d3a6bb99a3f54e942cd2d
     files:
       - .github/workflows/build.yml
     patch_content: |
@@ -816,7 +822,7 @@ patches:
     original_commit: 33e0fd49f7ef853abfa66c1dc36977960c9edb61
     original_message: Update actions metadata
     original_author: Keith Baxter <keith_baxter@intuit.com>
-    base_generation: 89b208f8a783f7ab635b4088b9d267bab6c5610d
+    base_generation: 1127596bf63282cc173d3a6bb99a3f54e942cd2d
     files:
       - .github/workflows/build.yml
     patch_content: |
@@ -874,3 +880,871 @@ patches:
               - name: NuGet push
                 run: dotnet nuget push artifacts/my-sdk.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
     user_owned: true
+  - id: patch-b80a3d79
+    content_hash: sha256:0f5417c7bdf4659291dca6dbcc227c5cd3b397a654db623e79701e3ecc8a04d5
+    original_commit: b80a3d7900f507b4f69200233bffeb9ac966bc13
+    original_message: Remove stray nuget-publish workflow
+    original_author: Keith Baxter <keith_baxter@intuit.com>
+    base_generation: 1127596bf63282cc173d3a6bb99a3f54e942cd2d
+    files:
+      - .github/workflows/build.yml
+    patch_content: |
+      diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+      new file mode 100644
+      index 0000000..880ac62
+      --- /dev/null
+      +++ b/.github/workflows/build.yml
+      @@ -0,0 +1,22 @@
+      +name: nuget-publish
+      +
+      +on:
+      +  pull_request:
+      +  push:
+      +    branches:
+      +      - main
+      +
+      +jobs:
+      +  build-and-publish:
+      +    permissions:
+      +      id-token: write
+      +    
+      +    steps:
+      +      - name: NuGet login (OIDC → temp API key)
+      +        uses: NuGet/login@v1
+      +        id: login
+      +        with:
+      +          user: mc-keith
+      +    
+      +      - name: NuGet push
+      +        run: dotnet nuget push artifacts/my-sdk.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
+      \ No newline at end of file
+    theirs_snapshot:
+      .github/workflows/build.yml: |-
+        name: nuget-publish
+
+        on:
+          pull_request:
+          push:
+            branches:
+              - main
+
+        jobs:
+          build-and-publish:
+            permissions:
+              id-token: write
+            
+            steps:
+              - name: NuGet login (OIDC → temp API key)
+                uses: NuGet/login@v1
+                id: login
+                with:
+                  user: mc-keith
+            
+              - name: NuGet push
+                run: dotnet nuget push artifacts/my-sdk.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
+    user_owned: true
+  - id: patch-6f1040ad
+    content_hash: sha256:26600d241b0749b1a3d4e3b2f1dbdf679dcc74745eb6f39839db62f4178e3026
+    original_commit: 6f1040adc64b671827ef0a87ad741479dc898da2
+    original_message: Release 1.0.2
+    original_author: mailchimp-api-bot <idi-api-core@intuit.com>
+    base_generation: d868e7e4970f2b0ac9f292327b93d0f558d139a5
+    files:
+      - README.md
+      - src/Mailchimp.Marketing/Core/Public/Version.cs
+      - src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      - src/Mailchimp.Marketing/MailchimpClient.cs
+    patch_content: |
+      diff --git a/README.md b/README.md
+      index 3556a1c..d89b4a2 100644
+      --- a/README.md
+      +++ b/README.md
+      @@ -1,5 +1,6 @@
+       # Mailchimp C# Library
+       
+      +[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Fmailchimp%2Fmailchimp-marketing-csharp-sdk)
+       [![nuget shield](https://img.shields.io/nuget/v/Mailchimp.Marketing)](https://nuget.org/packages/Mailchimp.Marketing)
+       
+       The Mailchimp C# library provides convenient access to the Mailchimp APIs from C#.
+      diff --git a/src/Mailchimp.Marketing/Core/Public/Version.cs b/src/Mailchimp.Marketing/Core/Public/Version.cs
+      index 6c99b51..775acef 100644
+      --- a/src/Mailchimp.Marketing/Core/Public/Version.cs
+      +++ b/src/Mailchimp.Marketing/Core/Public/Version.cs
+      @@ -3,5 +3,5 @@ namespace Mailchimp.Marketing;
+       [Serializable]
+       internal class Version
+       {
+      -    public const string Current = "1.0.3";
+      +    public const string Current = "1.0.2";
+       }
+      diff --git a/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj b/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      index 0c0eecf..1701548 100644
+      --- a/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      +++ b/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      @@ -4,7 +4,7 @@
+           <ImplicitUsings>enable</ImplicitUsings>
+           <LangVersion>12</LangVersion>
+           <Nullable>enable</Nullable>
+      -    <Version>1.0.3</Version>
+      +    <Version>1.0.2</Version>
+           <AssemblyVersion>$(Version)</AssemblyVersion>
+           <FileVersion>$(Version)</FileVersion>
+           <PackageReadmeFile Condition="Exists('..\..\README.md')">README.md</PackageReadmeFile>
+      diff --git a/src/Mailchimp.Marketing/MailchimpClient.cs b/src/Mailchimp.Marketing/MailchimpClient.cs
+      index 4be4f51..09b00fc 100644
+      --- a/src/Mailchimp.Marketing/MailchimpClient.cs
+      +++ b/src/Mailchimp.Marketing/MailchimpClient.cs
+      @@ -15,7 +15,7 @@ public partial class MailchimpClient : IMailchimpClient
+                       { "X-Fern-Language", "C#" },
+                       { "X-Fern-SDK-Name", "Mailchimp.Marketing" },
+                       { "X-Fern-SDK-Version", global::Mailchimp.Marketing.Version.Current },
+      -                { "User-Agent", "Mailchimp.Marketing/1.0.3" },
+      +                { "User-Agent", "Mailchimp.Marketing/1.0.2" },
+                   }
+               );
+               foreach (var header in platformHeaders)
+    theirs_snapshot:
+      README.md: |
+        # Mailchimp C# Library
+
+        [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Fmailchimp%2Fmailchimp-marketing-csharp-sdk)
+        [![nuget shield](https://img.shields.io/nuget/v/Mailchimp.Marketing)](https://nuget.org/packages/Mailchimp.Marketing)
+
+        The Mailchimp C# library provides convenient access to the Mailchimp APIs from C#.
+
+        ## Table of Contents
+
+        - [Requirements](#requirements)
+        - [Installation](#installation)
+        - [Reference](#reference)
+        - [Usage](#usage)
+        - [Environments](#environments)
+        - [Exception Handling](#exception-handling)
+        - [Pagination](#pagination)
+        - [Advanced](#advanced)
+          - [Retries](#retries)
+          - [Timeouts](#timeouts)
+          - [Raw Response](#raw-response)
+          - [Additional Headers](#additional-headers)
+          - [Additional Query Parameters](#additional-query-parameters)
+          - [Additional Body Properties](#additional-body-properties)
+          - [Forward Compatible Enums](#forward-compatible-enums)
+        - [Contributing](#contributing)
+
+        ## Requirements
+
+        This SDK requires:
+        - .NET 8 and above
+        - .NET Framework 4.6.2 and above
+        - .NET Standard 2.0 and above
+
+        ## Installation
+
+        ```sh
+        dotnet add package Mailchimp.Marketing
+        ```
+
+        ## Reference
+
+        A full reference for this library is available [here](https://github.com/mailchimp/mailchimp-marketing-csharp-sdk/blob/HEAD/./reference.md).
+
+        ## Usage
+
+        Instantiate and use the client with the following:
+
+        ```csharp
+        using Mailchimp.Marketing;
+
+        var client = new MailchimpClient("TOKEN");
+        await client.AccountExports.CreateAsync(
+            new CreateAccountExportsRequest
+            {
+                IncludeStages =
+                    new global::System.Collections.Generic.List<CreateAccountExportsRequestIncludeStagesItem>()
+                    {
+                        CreateAccountExportsRequestIncludeStagesItem.Audiences,
+                        CreateAccountExportsRequestIncludeStagesItem.GalleryFiles,
+                    },
+            }
+        );
+        ```
+
+        ## Environments
+
+        This SDK allows you to configure different environments for API requests.
+
+        ```csharp
+        using Mailchimp.Marketing;
+
+        var client = new MailchimpClient(clientOptions: new ClientOptions
+        {
+            BaseUrl = MailchimpClientEnvironment.Default
+        });
+        ```
+
+        ## Exception Handling
+
+        When the API returns a non-success status code (4xx or 5xx response), a subclass of the following error
+        will be thrown.
+
+        ```csharp
+        using Mailchimp.Marketing;
+
+        try {
+            var response = await client.AccountExports.CreateAsync(...);
+        } catch (MailchimpClientApiException e) {
+            System.Console.WriteLine(e.Body);
+            System.Console.WriteLine(e.StatusCode);
+
+            // Access the raw HTTP response (status code, URL, headers) off the exception
+            var rawResponse = e.RawResponse;
+            if (rawResponse != null)
+            {
+                System.Console.WriteLine(rawResponse.Url);
+                if (rawResponse.Headers.TryGetValue("X-Request-Id", out var requestId))
+                {
+                    System.Console.WriteLine($"Request ID: {requestId}");
+                }
+            }
+        }
+        ```
+
+        ## Pagination
+
+        List endpoints are paginated. The SDK provides an async enumerable so that you can simply loop over the items:
+
+        ```csharp
+        using Mailchimp.Marketing;
+
+        var client = new MailchimpClient("TOKEN");
+        var items = await client.AccountExports.ListAsync(new ListAccountExportsRequest());
+
+        await foreach (var item in items)
+        {
+            // do something with item
+        }
+        ```
+
+        ## Advanced
+
+        ### Retries
+
+        The SDK is instrumented with automatic retries with exponential backoff. A request will be retried as long
+        as the request is deemed retryable and the number of retry attempts has not grown larger than the configured
+        retry limit (default: 2).
+
+        Which status codes are retried depends on the `retryStatusCodes` generator configuration:
+
+        **`legacy`** (current default): retries on
+        - [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) (Timeout)
+        - [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) (Too Many Requests)
+        - [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) (All server errors, including 500)
+
+        **`recommended`**: retries on
+        - [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) (Timeout)
+        - [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) (Too Many Requests)
+        - [502](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502) (Bad Gateway)
+        - [503](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503) (Service Unavailable)
+        - [504](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/504) (Gateway Timeout)
+
+        Use the `MaxRetries` request option to configure this behavior.
+
+        ```csharp
+        var response = await client.AccountExports.CreateAsync(
+            ...,
+            new RequestOptions {
+                MaxRetries = 0 // Override MaxRetries at the request level
+            }
+        );
+        ```
+
+        ### Timeouts
+
+        The SDK defaults to a 30 second timeout. Use the `Timeout` option to configure this behavior.
+
+        ```csharp
+        var response = await client.AccountExports.CreateAsync(
+            ...,
+            new RequestOptions {
+                Timeout = TimeSpan.FromSeconds(3) // Override timeout to 3s
+            }
+        );
+        ```
+
+        ### Raw Response
+
+        Access raw HTTP response data (status code, headers, URL) alongside parsed response data using the `.WithRawResponse()` method.
+
+        ```csharp
+        using Mailchimp.Marketing;
+
+        // Access raw response data (status code, headers, etc.) alongside the parsed response
+        var result = await client.AccountExports.CreateAsync(...).WithRawResponse();
+
+        // Access the parsed data
+        var data = result.Data;
+
+        // Access raw response metadata
+        var statusCode = result.RawResponse.StatusCode;
+        var headers = result.RawResponse.Headers;
+        var url = result.RawResponse.Url;
+
+        // Access specific headers (case-insensitive)
+        if (headers.TryGetValue("X-Request-Id", out var requestId))
+        {
+            System.Console.WriteLine($"Request ID: {requestId}");
+        }
+
+        // For the default behavior, simply await without .WithRawResponse()
+        var parsedData = await client.AccountExports.CreateAsync(...);
+
+        // .WithRawResponse() also works on streaming endpoints (returns IAsyncEnumerable<T> + RawResponse)
+        // and on endpoints with no response body (returns RawResponse only).
+        ```
+
+        ### Additional Headers
+
+        If you would like to send additional headers as part of the request, use the `AdditionalHeaders` request option.
+
+        ```csharp
+        var response = await client.AccountExports.CreateAsync(
+            ...,
+            new RequestOptions {
+                AdditionalHeaders = new Dictionary<string, string?>
+                {
+                    { "X-Custom-Header", "custom-value" }
+                }
+            }
+        );
+        ```
+
+        ### Additional Query Parameters
+
+        If you would like to send additional query parameters as part of the request, use the `AdditionalQueryParameters` request option.
+
+        ```csharp
+        var response = await client.AccountExports.CreateAsync(
+            ...,
+            new RequestOptions {
+                AdditionalQueryParameters = new Dictionary<string, string>
+                {
+                    { "custom_param", "custom-value" }
+                }
+            }
+        );
+        ```
+
+        ### Additional Body Properties
+
+        If you would like to send additional body properties as part of the request, use the `AdditionalBodyProperties` request option.
+        This is only applied to JSON requests.
+
+        ```csharp
+        var response = await client.AccountExports.CreateAsync(
+            ...,
+            new RequestOptions {
+                AdditionalBodyProperties = new Dictionary<string, object>
+                {
+                    { "custom_field", "custom-value" }
+                }
+            }
+        );
+        ```
+
+        ### Forward Compatible Enums
+
+        This SDK uses forward-compatible enums that can handle unknown values gracefully.
+
+        ```csharp
+        using Mailchimp.Marketing;
+
+        // Using a built-in value
+        var listRootResponseLinksItemMethod = ListRootResponseLinksItemMethod.Get;
+
+        // Using a custom value
+        var customListRootResponseLinksItemMethod = ListRootResponseLinksItemMethod.FromCustom("custom-value");
+
+        // Using in a switch statement
+        switch (listRootResponseLinksItemMethod.Value)
+        {
+            case ListRootResponseLinksItemMethod.Values.Get:
+                Console.WriteLine("Get");
+                break;
+            default:
+                Console.WriteLine($"Unknown value: {listRootResponseLinksItemMethod.Value}");
+                break;
+        }
+
+        // Explicit casting
+        string listRootResponseLinksItemMethodString = (string)ListRootResponseLinksItemMethod.Get;
+        ListRootResponseLinksItemMethod listRootResponseLinksItemMethodFromString = (ListRootResponseLinksItemMethod)"GET";
+        ```
+
+        ## Contributing
+
+        While we value open-source contributions to this SDK, this library is generated programmatically.
+        Additions made directly to this library would have to be moved over to our generation code,
+        otherwise they would be overwritten upon the next generated release. Feel free to open a PR as
+        a proof of concept, but know that we will not be able to merge it as-is. We suggest opening
+        an issue first to discuss with us!
+
+        On the other hand, contributions to the README are always very welcome!
+      src/Mailchimp.Marketing/Core/Public/Version.cs: |
+        namespace Mailchimp.Marketing;
+
+        [Serializable]
+        internal class Version
+        {
+            public const string Current = "1.0.2";
+        }
+      src/Mailchimp.Marketing/Mailchimp.Marketing.csproj: |
+        <Project Sdk="Microsoft.NET.Sdk">
+          <PropertyGroup>
+            <TargetFrameworks>net462;net8.0;net9.0;netstandard2.0</TargetFrameworks>
+            <ImplicitUsings>enable</ImplicitUsings>
+            <LangVersion>12</LangVersion>
+            <Nullable>enable</Nullable>
+            <Version>1.0.2</Version>
+            <AssemblyVersion>$(Version)</AssemblyVersion>
+            <FileVersion>$(Version)</FileVersion>
+            <PackageReadmeFile Condition="Exists('..\..\README.md')">README.md</PackageReadmeFile>
+            <GenerateDocumentationFile>true</GenerateDocumentationFile>
+            <NoWarn>$(NoWarn);CS1591</NoWarn>
+            <PackageProjectUrl>https://github.com/mailchimp/mailchimp-marketing-csharp-sdk</PackageProjectUrl>
+            <RepositoryUrl>https://github.com/mailchimp/mailchimp-marketing-csharp-sdk</RepositoryUrl>
+            <RepositoryType>git</RepositoryType>
+            <PolySharpIncludeRuntimeSupportedAttributes>true</PolySharpIncludeRuntimeSupportedAttributes>
+          </PropertyGroup>
+
+          <PropertyGroup>
+            <UsePortableDateOnly>false</UsePortableDateOnly>
+          </PropertyGroup>
+          <PropertyGroup Condition="'$(TargetFramework)' == 'net462' Or '$(TargetFramework)' == 'netstandard2.0'">
+            <DefineConstants>$(DefineConstants);USE_PORTABLE_DATE_ONLY</DefineConstants>
+            <UsePortableDateOnly>true</UsePortableDateOnly>
+          </PropertyGroup>
+          <ItemGroup Condition="'$(TargetFramework)' == 'net462' Or '$(TargetFramework)' == 'netstandard2.0'">
+            <Using Include="System.Net.Http" />
+            <Using Include="System.Collections.Generic" />
+            <Using Include="System.Linq" />
+            <Using Include="System.Threading" />
+            <Using Include="System.Threading.Tasks" />
+          </ItemGroup>
+          <ItemGroup Condition="'$(UsePortableDateOnly)' == 'true'">
+            <PackageReference Include="Portable.System.DateTimeOnly" Version="9.0.1" />
+          </ItemGroup>
+          <ItemGroup Condition="'$(UsePortableDateOnly)' == 'false'">
+            <Compile Remove="Core\DateOnlyConverter.cs" />
+          </ItemGroup>
+          <ItemGroup>
+            <PackageReference Include="PolySharp" Version="1.15.0">
+              <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+              <PrivateAssets>all</PrivateAssets>
+            </PackageReference>
+            <PackageReference Include="OneOf" Version="3.0.271" />
+            <PackageReference Include="OneOf.Extended" Version="3.0.271" />
+            <PackageReference Include="System.Net.Http" Version="[4.3.4,)" />
+            <PackageReference Include="System.Text.RegularExpressions" Version="[4.3.1,)" />
+          </ItemGroup>
+          <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
+            <PackageReference Include="System.Text.Json" Version="9.0.9" />
+          </ItemGroup>
+
+          <ItemGroup>
+            <None
+              Include="..\..\README.md"
+              Pack="true"
+              PackagePath=""
+              Condition="Exists('..\..\README.md')"
+            />
+          </ItemGroup>
+
+          <ItemGroup>
+            <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+              <_Parameter1>Mailchimp.Marketing.Test</_Parameter1>
+            </AssemblyAttribute>
+          </ItemGroup>
+
+          <Import
+            Project="Mailchimp.Marketing.Custom.props"
+            Condition="Exists('Mailchimp.Marketing.Custom.props')"
+          />
+        </Project>
+      src/Mailchimp.Marketing/MailchimpClient.cs: |
+        using Mailchimp.Marketing.Core;
+
+        namespace Mailchimp.Marketing;
+
+        public partial class MailchimpClient : IMailchimpClient
+        {
+            private readonly RawClient _client;
+
+            public MailchimpClient(string? token = null, ClientOptions? clientOptions = null)
+            {
+                clientOptions ??= new ClientOptions();
+                var platformHeaders = new Headers(
+                    new Dictionary<string, string>()
+                    {
+                        { "X-Fern-Language", "C#" },
+                        { "X-Fern-SDK-Name", "Mailchimp.Marketing" },
+                        { "X-Fern-SDK-Version", global::Mailchimp.Marketing.Version.Current },
+                        { "User-Agent", "Mailchimp.Marketing/1.0.2" },
+                    }
+                );
+                foreach (var header in platformHeaders)
+                {
+                    if (!clientOptions.Headers.ContainsKey(header.Key))
+                    {
+                        clientOptions.Headers[header.Key] = header.Value;
+                    }
+                }
+                var clientOptionsWithAuth = clientOptions.Clone();
+                var authHeaders = new Headers(
+                    new Dictionary<string, string>() { { "Authorization", $"Bearer {token ?? ""}" } }
+                );
+                foreach (var header in authHeaders)
+                {
+                    clientOptionsWithAuth.Headers[header.Key] = header.Value;
+                }
+                _client = new RawClient(clientOptionsWithAuth);
+                Root = new RootClient(_client);
+                AccountExports = new AccountExportsClient(_client);
+                ActivityFeed = new ActivityFeedClient(_client);
+                Audiences = new AudiencesClient(_client);
+                AuthorizedApps = new AuthorizedAppsClient(_client);
+                Automations = new AutomationsClient(_client);
+                BatchWebhooks = new BatchWebhooksClient(_client);
+                Batches = new BatchesClient(_client);
+                CampaignFolders = new CampaignFoldersClient(_client);
+                Campaigns = new CampaignsClient(_client);
+                ConnectedSites = new ConnectedSitesClient(_client);
+                Conversations = new ConversationsClient(_client);
+                CustomerJourneys = new CustomerJourneysClient(_client);
+                Ecommerce = new EcommerceClient(_client);
+                FacebookAds = new FacebookAdsClient(_client);
+                FileManager = new FileManagerClient(_client);
+                LandingPages = new LandingPagesClient(_client);
+                Lists = new ListsClient(_client);
+                Surveys = new SurveysClient(_client);
+                Ping = new PingClient(_client);
+                Reporting = new ReportingClient(_client);
+                Reports = new ReportsClient(_client);
+                SearchCampaigns = new SearchCampaignsClient(_client);
+                SmsCampaigns = new SmsCampaignsClient(_client);
+                SearchMembers = new SearchMembersClient(_client);
+                TemplateFolders = new TemplateFoldersClient(_client);
+                Templates = new TemplatesClient(_client);
+                VerifiedDomains = new VerifiedDomainsClient(_client);
+            }
+
+            public IRootClient Root { get; }
+
+            public IAccountExportsClient AccountExports { get; }
+
+            public IActivityFeedClient ActivityFeed { get; }
+
+            public IAudiencesClient Audiences { get; }
+
+            public IAuthorizedAppsClient AuthorizedApps { get; }
+
+            public IAutomationsClient Automations { get; }
+
+            public IBatchWebhooksClient BatchWebhooks { get; }
+
+            public IBatchesClient Batches { get; }
+
+            public ICampaignFoldersClient CampaignFolders { get; }
+
+            public ICampaignsClient Campaigns { get; }
+
+            public IConnectedSitesClient ConnectedSites { get; }
+
+            public IConversationsClient Conversations { get; }
+
+            public ICustomerJourneysClient CustomerJourneys { get; }
+
+            public IEcommerceClient Ecommerce { get; }
+
+            public IFacebookAdsClient FacebookAds { get; }
+
+            public IFileManagerClient FileManager { get; }
+
+            public ILandingPagesClient LandingPages { get; }
+
+            public IListsClient Lists { get; }
+
+            public ISurveysClient Surveys { get; }
+
+            public IPingClient Ping { get; }
+
+            public IReportingClient Reporting { get; }
+
+            public IReportsClient Reports { get; }
+
+            public ISearchCampaignsClient SearchCampaigns { get; }
+
+            public ISmsCampaignsClient SmsCampaigns { get; }
+
+            public ISearchMembersClient SearchMembers { get; }
+
+            public ITemplateFoldersClient TemplateFolders { get; }
+
+            public ITemplatesClient Templates { get; }
+
+            public IVerifiedDomainsClient VerifiedDomains { get; }
+        }
+    status: unresolved
+  - id: patch-3ea9f876
+    content_hash: sha256:7a86544951e5402ff7f2d9098871dea6dc7f76ec2ecff4b1ab80fe9ceaf82db2
+    original_commit: 3ea9f8768eee78aeb7dfb8808edfd4ce3825e41c
+    original_message: Release 1.0.3
+    original_author: mailchimp-api-bot <idi-api-core@intuit.com>
+    base_generation: d868e7e4970f2b0ac9f292327b93d0f558d139a5
+    files:
+      - src/Mailchimp.Marketing/Core/Public/Version.cs
+      - src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      - src/Mailchimp.Marketing/MailchimpClient.cs
+    patch_content: |
+      diff --git a/src/Mailchimp.Marketing/Core/Public/Version.cs b/src/Mailchimp.Marketing/Core/Public/Version.cs
+      index 775acef..6c99b51 100644
+      --- a/src/Mailchimp.Marketing/Core/Public/Version.cs
+      +++ b/src/Mailchimp.Marketing/Core/Public/Version.cs
+      @@ -3,5 +3,5 @@ namespace Mailchimp.Marketing;
+       [Serializable]
+       internal class Version
+       {
+      -    public const string Current = "1.0.2";
+      +    public const string Current = "1.0.3";
+       }
+      diff --git a/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj b/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      index 1701548..0c0eecf 100644
+      --- a/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      +++ b/src/Mailchimp.Marketing/Mailchimp.Marketing.csproj
+      @@ -4,7 +4,7 @@
+           <ImplicitUsings>enable</ImplicitUsings>
+           <LangVersion>12</LangVersion>
+           <Nullable>enable</Nullable>
+      -    <Version>1.0.2</Version>
+      +    <Version>1.0.3</Version>
+           <AssemblyVersion>$(Version)</AssemblyVersion>
+           <FileVersion>$(Version)</FileVersion>
+           <PackageReadmeFile Condition="Exists('..\..\README.md')">README.md</PackageReadmeFile>
+      diff --git a/src/Mailchimp.Marketing/MailchimpClient.cs b/src/Mailchimp.Marketing/MailchimpClient.cs
+      index 09b00fc..4be4f51 100644
+      --- a/src/Mailchimp.Marketing/MailchimpClient.cs
+      +++ b/src/Mailchimp.Marketing/MailchimpClient.cs
+      @@ -15,7 +15,7 @@ public partial class MailchimpClient : IMailchimpClient
+                       { "X-Fern-Language", "C#" },
+                       { "X-Fern-SDK-Name", "Mailchimp.Marketing" },
+                       { "X-Fern-SDK-Version", global::Mailchimp.Marketing.Version.Current },
+      -                { "User-Agent", "Mailchimp.Marketing/1.0.2" },
+      +                { "User-Agent", "Mailchimp.Marketing/1.0.3" },
+                   }
+               );
+               foreach (var header in platformHeaders)
+    theirs_snapshot:
+      src/Mailchimp.Marketing/Core/Public/Version.cs: |
+        namespace Mailchimp.Marketing;
+
+        [Serializable]
+        internal class Version
+        {
+            public const string Current = "1.0.3";
+        }
+      src/Mailchimp.Marketing/Mailchimp.Marketing.csproj: |
+        <Project Sdk="Microsoft.NET.Sdk">
+          <PropertyGroup>
+            <TargetFrameworks>net462;net8.0;net9.0;netstandard2.0</TargetFrameworks>
+            <ImplicitUsings>enable</ImplicitUsings>
+            <LangVersion>12</LangVersion>
+            <Nullable>enable</Nullable>
+            <Version>1.0.3</Version>
+            <AssemblyVersion>$(Version)</AssemblyVersion>
+            <FileVersion>$(Version)</FileVersion>
+            <PackageReadmeFile Condition="Exists('..\..\README.md')">README.md</PackageReadmeFile>
+            <GenerateDocumentationFile>true</GenerateDocumentationFile>
+            <NoWarn>$(NoWarn);CS1591</NoWarn>
+            <PackageProjectUrl>https://github.com/mailchimp/mailchimp-marketing-csharp-sdk</PackageProjectUrl>
+            <RepositoryUrl>https://github.com/mailchimp/mailchimp-marketing-csharp-sdk</RepositoryUrl>
+            <RepositoryType>git</RepositoryType>
+            <PolySharpIncludeRuntimeSupportedAttributes>true</PolySharpIncludeRuntimeSupportedAttributes>
+          </PropertyGroup>
+
+          <PropertyGroup>
+            <UsePortableDateOnly>false</UsePortableDateOnly>
+          </PropertyGroup>
+          <PropertyGroup Condition="'$(TargetFramework)' == 'net462' Or '$(TargetFramework)' == 'netstandard2.0'">
+            <DefineConstants>$(DefineConstants);USE_PORTABLE_DATE_ONLY</DefineConstants>
+            <UsePortableDateOnly>true</UsePortableDateOnly>
+          </PropertyGroup>
+          <ItemGroup Condition="'$(TargetFramework)' == 'net462' Or '$(TargetFramework)' == 'netstandard2.0'">
+            <Using Include="System.Net.Http" />
+            <Using Include="System.Collections.Generic" />
+            <Using Include="System.Linq" />
+            <Using Include="System.Threading" />
+            <Using Include="System.Threading.Tasks" />
+          </ItemGroup>
+          <ItemGroup Condition="'$(UsePortableDateOnly)' == 'true'">
+            <PackageReference Include="Portable.System.DateTimeOnly" Version="9.0.1" />
+          </ItemGroup>
+          <ItemGroup Condition="'$(UsePortableDateOnly)' == 'false'">
+            <Compile Remove="Core\DateOnlyConverter.cs" />
+          </ItemGroup>
+          <ItemGroup>
+            <PackageReference Include="PolySharp" Version="1.15.0">
+              <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+              <PrivateAssets>all</PrivateAssets>
+            </PackageReference>
+            <PackageReference Include="OneOf" Version="3.0.271" />
+            <PackageReference Include="OneOf.Extended" Version="3.0.271" />
+            <PackageReference Include="System.Net.Http" Version="[4.3.4,)" />
+            <PackageReference Include="System.Text.RegularExpressions" Version="[4.3.1,)" />
+          </ItemGroup>
+          <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
+            <PackageReference Include="System.Text.Json" Version="9.0.9" />
+          </ItemGroup>
+
+          <ItemGroup>
+            <None
+              Include="..\..\README.md"
+              Pack="true"
+              PackagePath=""
+              Condition="Exists('..\..\README.md')"
+            />
+          </ItemGroup>
+
+          <ItemGroup>
+            <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+              <_Parameter1>Mailchimp.Marketing.Test</_Parameter1>
+            </AssemblyAttribute>
+          </ItemGroup>
+
+          <Import
+            Project="Mailchimp.Marketing.Custom.props"
+            Condition="Exists('Mailchimp.Marketing.Custom.props')"
+          />
+        </Project>
+      src/Mailchimp.Marketing/MailchimpClient.cs: |
+        using Mailchimp.Marketing.Core;
+
+        namespace Mailchimp.Marketing;
+
+        public partial class MailchimpClient : IMailchimpClient
+        {
+            private readonly RawClient _client;
+
+            public MailchimpClient(string? token = null, ClientOptions? clientOptions = null)
+            {
+                clientOptions ??= new ClientOptions();
+                var platformHeaders = new Headers(
+                    new Dictionary<string, string>()
+                    {
+                        { "X-Fern-Language", "C#" },
+                        { "X-Fern-SDK-Name", "Mailchimp.Marketing" },
+                        { "X-Fern-SDK-Version", global::Mailchimp.Marketing.Version.Current },
+                        { "User-Agent", "Mailchimp.Marketing/1.0.3" },
+                    }
+                );
+                foreach (var header in platformHeaders)
+                {
+                    if (!clientOptions.Headers.ContainsKey(header.Key))
+                    {
+                        clientOptions.Headers[header.Key] = header.Value;
+                    }
+                }
+                var clientOptionsWithAuth = clientOptions.Clone();
+                var authHeaders = new Headers(
+                    new Dictionary<string, string>() { { "Authorization", $"Bearer {token ?? ""}" } }
+                );
+                foreach (var header in authHeaders)
+                {
+                    clientOptionsWithAuth.Headers[header.Key] = header.Value;
+                }
+                _client = new RawClient(clientOptionsWithAuth);
+                Root = new RootClient(_client);
+                AccountExports = new AccountExportsClient(_client);
+                ActivityFeed = new ActivityFeedClient(_client);
+                Audiences = new AudiencesClient(_client);
+                AuthorizedApps = new AuthorizedAppsClient(_client);
+                Automations = new AutomationsClient(_client);
+                BatchWebhooks = new BatchWebhooksClient(_client);
+                Batches = new BatchesClient(_client);
+                CampaignFolders = new CampaignFoldersClient(_client);
+                Campaigns = new CampaignsClient(_client);
+                ConnectedSites = new ConnectedSitesClient(_client);
+                Conversations = new ConversationsClient(_client);
+                CustomerJourneys = new CustomerJourneysClient(_client);
+                Ecommerce = new EcommerceClient(_client);
+                FacebookAds = new FacebookAdsClient(_client);
+                FileManager = new FileManagerClient(_client);
+                LandingPages = new LandingPagesClient(_client);
+                Lists = new ListsClient(_client);
+                Surveys = new SurveysClient(_client);
+                Ping = new PingClient(_client);
+                Reporting = new ReportingClient(_client);
+                Reports = new ReportsClient(_client);
+                SearchCampaigns = new SearchCampaignsClient(_client);
+                SmsCampaigns = new SmsCampaignsClient(_client);
+                SearchMembers = new SearchMembersClient(_client);
+                TemplateFolders = new TemplateFoldersClient(_client);
+                Templates = new TemplatesClient(_client);
+                VerifiedDomains = new VerifiedDomainsClient(_client);
+            }
+
+            public IRootClient Root { get; }
+
+            public IAccountExportsClient AccountExports { get; }
+
+            public IActivityFeedClient ActivityFeed { get; }
+
+            public IAudiencesClient Audiences { get; }
+
+            public IAuthorizedAppsClient AuthorizedApps { get; }
+
+            public IAutomationsClient Automations { get; }
+
+            public IBatchWebhooksClient BatchWebhooks { get; }
+
+            public IBatchesClient Batches { get; }
+
+            public ICampaignFoldersClient CampaignFolders { get; }
+
+            public ICampaignsClient Campaigns { get; }
+
+            public IConnectedSitesClient ConnectedSites { get; }
+
+            public IConversationsClient Conversations { get; }
+
+            public ICustomerJourneysClient CustomerJourneys { get; }
+
+            public IEcommerceClient Ecommerce { get; }
+
+            public IFacebookAdsClient FacebookAds { get; }
+
+            public IFileManagerClient FileManager { get; }
+
+            public ILandingPagesClient LandingPages { get; }
+
+            public IListsClient Lists { get; }
+
+            public ISurveysClient Surveys { get; }
+
+            public IPingClient Ping { get; }
+
+            public IReportingClient Reporting { get; }
+
+            public IReportsClient Reports { get; }
+
+            public ISearchCampaignsClient SearchCampaigns { get; }
+
+            public ISmsCampaignsClient SmsCampaigns { get; }
+
+            public ISearchMembersClient SearchMembers { get; }
+
+            public ITemplateFoldersClient TemplateFolders { get; }
+
+            public ITemplatesClient Templates { get; }
+
+            public IVerifiedDomainsClient VerifiedDomains { get; }
+        }
+    status: unresolved
