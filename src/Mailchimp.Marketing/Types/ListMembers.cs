@@ -53,6 +53,13 @@ public record ListMembers : IJsonOnDeserialized
     public string? ContactId { get; set; }
 
     /// <summary>
+    /// The date and time the contact was added to the audience, in ISO 8601 format. This value does not change when the opt-in or signup timestamp is updated.
+    /// </summary>
+    [JsonAccess(JsonAccessType.ReadOnly)]
+    [JsonPropertyName("date_added")]
+    public DateTime? DateAdded { get; set; }
+
+    /// <summary>
     /// Email address for a subscriber.
     /// </summary>
     [JsonPropertyName("email_address")]

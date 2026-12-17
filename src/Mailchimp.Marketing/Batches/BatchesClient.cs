@@ -196,6 +196,28 @@ public partial class BatchesClient : IBatchesClient
             var responseBody = await response
                 .Raw.Content.ReadAsStringAsync(cancellationToken)
                 .ConfigureAwait(false);
+            try
+            {
+                switch (response.StatusCode)
+                {
+                    case 413:
+                        throw new ContentTooLargeError(
+                            JsonUtils.Deserialize<ContentTooLargeErrorBody>(responseBody),
+                            rawResponse: new Mailchimp.Marketing.RawResponse()
+                            {
+                                StatusCode = response.Raw.StatusCode,
+                                Url =
+                                    response.Raw.RequestMessage?.RequestUri
+                                    ?? new Uri("about:blank"),
+                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                            }
+                        );
+                }
+            }
+            catch (JsonException)
+            {
+                // unable to map error response, throwing generic error
+            }
             throw new MailchimpClientApiException(
                 $"Error with status code {response.StatusCode}",
                 response.StatusCode,
