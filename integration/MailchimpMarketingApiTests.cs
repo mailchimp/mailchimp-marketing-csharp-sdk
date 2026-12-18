@@ -131,7 +131,14 @@ public class MailchimpMarketingApiTests
         _listId = created.Id!;
     }
 
-    [TestCase(TestName = "POST /3.0/lists/{list_id}/members"), Order(3)]
+    [TestCase(TestName = "GET /3.0/lists/{list_id}"), Order(3)]
+    public async Task GetList()
+    {
+        var list = await _client.Lists.GetAsync(new GetListsRequest { ListId = _listId });
+        Assert.That(list.Id, Is.EqualTo(_listId));
+    }
+
+    [TestCase(TestName = "POST /3.0/lists/{list_id}/members"), Order(4)]
     public async Task CreateMember()
     {
         var member = await _client.Lists.CreateMemberAsync(
@@ -147,7 +154,7 @@ public class MailchimpMarketingApiTests
         Assert.That(member.Status, Is.EqualTo(ListMembersStatus.Subscribed));
     }
 
-    [TestCase(TestName = "POST /3.0/audiences/{audience_id}/contacts"), Order(4)]
+    [TestCase(TestName = "POST /3.0/audiences/{audience_id}/contacts"), Order(5)]
     public async Task CreateContact()
     {
         var contact = await _client.Audiences.CreateAudienceContactAsync(
@@ -168,7 +175,7 @@ public class MailchimpMarketingApiTests
         _contactId = contact.Id;
     }
 
-    [TestCase(TestName = "GET /3.0/audiences/{audience_id}/contacts/{contact_id} has source API - Generic"), Order(5)]
+    [TestCase(TestName = "GET /3.0/audiences/{audience_id}/contacts/{contact_id} has source API - Generic"), Order(6)]
     public async Task GetContact()
     {
         var contact = await _client.Audiences.GetAudienceContactAsync(
@@ -178,7 +185,7 @@ public class MailchimpMarketingApiTests
         Assert.That(contact.Source?.Name, Is.EqualTo("API - Generic"));
     }
 
-    [TestCase(TestName = "PATCH /3.0/audiences/{audience_id}/contacts/{contact_id} sets FNAME"), Order(6)]
+    [TestCase(TestName = "PATCH /3.0/audiences/{audience_id}/contacts/{contact_id} sets FNAME"), Order(7)]
     public async Task PatchContact()
     {
         var contact = await _client.Audiences.PatchAudienceContactAsync(
@@ -195,7 +202,7 @@ public class MailchimpMarketingApiTests
         Assert.That(firstName.AsT1, Is.EqualTo("Freddie"));
     }
 
-    [TestCase(TestName = "POST /3.0/audiences/{audience_id}/contacts/{contact_id}/actions/forget"), Order(7)]
+    [TestCase(TestName = "POST /3.0/audiences/{audience_id}/contacts/{contact_id}/actions/forget"), Order(8)]
     public async Task ForgetContact()
     {
         await _client.Audiences.PostAudiencesContactsActionsForgetAsync(
@@ -204,7 +211,7 @@ public class MailchimpMarketingApiTests
         _contactForgotten = true;
     }
 
-    [TestCase(TestName = "POST /3.0/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent"), Order(8)]
+    [TestCase(TestName = "POST /3.0/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent"), Order(9)]
     public async Task DeleteMemberPermanently()
     {
         await _client.Lists.CreateMemberActionDeletePermanentAsync(
@@ -217,14 +224,14 @@ public class MailchimpMarketingApiTests
         _memberDeleted = true;
     }
 
-    [TestCase(TestName = "GET /3.0/batches"), Order(9)]
+    [TestCase(TestName = "GET /3.0/batches"), Order(10)]
     public async Task ListBatches()
     {
         var pager = await _client.Batches.ListAsync(new ListBatchesRequest { Count = 1 });
         Assert.That(pager.CurrentPage.Items, Is.Not.Null);
     }
 
-    [TestCase(TestName = "GET /3.0/ecommerce/stores"), Order(10)]
+    [TestCase(TestName = "GET /3.0/ecommerce/stores"), Order(11)]
     public async Task ListStores()
     {
         var pager = await _client.Ecommerce.ListStoresAsync(new ListStoresEcommerceRequest { Count = 1 });
