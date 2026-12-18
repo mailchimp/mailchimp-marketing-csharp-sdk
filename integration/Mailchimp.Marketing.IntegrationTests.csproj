@@ -1,0 +1,22 @@
+<!--
+  Integration tests that install the packed SDK from ./packages (see run.sh)
+  and call the live Mailchimp Marketing API. This project isn't part of
+  Mailchimp.Marketing.slnx, so the SDK's own build and tests don't include it.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- run.sh passes the version it packed, read from the SDK's project file. -->
+    <PackageReference Include="Mailchimp.Marketing" Version="[$(MailchimpMarketingVersion)]" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
+    <PackageReference Include="NUnit" Version="4.5.1" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.2.0" />
+  </ItemGroup>
+</Project>
