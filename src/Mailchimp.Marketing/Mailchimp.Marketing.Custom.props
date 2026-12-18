@@ -4,6 +4,9 @@ Configure additional MSBuild properties for your project in this file:
 - Step 2: Modify this file to your liking.
 -->
 <Project>
+  <PropertyGroup>
+    <Description>Official SDK for the Mailchimp Marketing API</Description>
+  </PropertyGroup>
   <!--
     <PropertyGroup>
         <Title>Contoso SDK</Title>

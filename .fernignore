@@ -5,3 +5,4 @@
 LICENSE
 NOTICE
 .github/workflows/ci.yml
+src/Mailchimp.Marketing/Mailchimp.Marketing.Custom.props
